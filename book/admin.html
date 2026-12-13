@@ -272,10 +272,11 @@ function renderSide(){
       <div class="acts"><button class="btn ghost sm" data-set="cancelled" data-id="${r.id}" type="button">Unblock</button></div></div>`;
     const ph = r.phone, wa = `https://wa.me/91${ph}?text=${encodeURIComponent(`Assalamu alaikum ${r.name}, this is Kehzabr. Confirming your home visit on ${d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}, ${x.n.toLowerCase()} (${x.t}).`)}`;
     return `<div class="slotrow"><div class="hd"><span><b>${x.n}</b> <small>${x.t}</small></span><span class="tag ${r.status}">${r.status === "done" ? "Done" : "Booked"}</span></div>
-      <div class="info"><b>${esc(r.name)}</b><span>${esc(r.address)}</span><span class="muted">${esc(r.purpose)}${r.notes ? ` · ${esc(r.notes)}` : ""}</span><span class="muted">Ref ${esc(String(r.id).slice(0,6).toUpperCase())} · booked ${esc(new Date(r.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short"}))}</span></div>
+      <div class="info"><b>${esc(r.name)}</b><span>${esc(r.address)}${r.area ? ` · ${esc(r.area)}` : ""}</span><span class="muted">${esc(r.purpose)}${r.notes ? ` · ${esc(r.notes)}` : ""}</span><span class="muted">Ref ${esc(String(r.id).slice(0,6).toUpperCase())} · booked ${esc(new Date(r.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short"}))}</span></div>
       <div class="acts">
         <a class="btn sm" href="tel:+91${esc(ph)}">Call ${esc(ph)}</a>
         <a class="btn ghost sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>
+        ${r.lat != null ? `<a class="btn ghost sm" href="https://www.google.com/maps/dir/?api=1&destination=${Number(r.lat)},${Number(r.lng)}" target="_blank" rel="noopener">Open in Maps</a>` : ""}
         ${r.status === "booked" ? `<button class="btn ghost sm" data-set="done" data-id="${r.id}" type="button">Mark done</button><button class="btn ghost sm" data-set="cancelled" data-id="${r.id}" type="button">Cancel visit</button>` : `<button class="btn ghost sm" data-set="booked" data-id="${r.id}" type="button">Undo done</button>`}
       </div></div>`;
   }).join("");
