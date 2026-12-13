@@ -411,7 +411,7 @@ $("#side").addEventListener("submit", async e => {
     const id = await rpc("kehzabr_book", { p_date: sel.date, p_slot: sel.slot, p_name: f.name.value.trim(), p_phone: f.phone.value.trim(),
       p_address: f.area.value.trim() + (loc.place ? `, ${loc.place}` : ""), p_purpose: f.for.value, p_notes: f.notes.value.trim() || null,
       p_lat: loc.lat, p_lng: loc.lng, p_area: loc.area });
-    showDone(id, { name:f.name.value.trim(), phone:f.phone.value.trim(), area:f.area.value.trim() + (loc.place ? `, ${loc.place}` : "") + `, ${loc.area}`, purpose:f.for.value, notes:f.notes.value.trim(), lat:loc.lat, lng:loc.lng });
+    showDone(id, { name:f.name.value.trim(), phone:f.phone.value.trim(), area:f.area.value.trim() + (loc.place ? `, ${loc.place}` : "") + `, ${loc.area}`, purpose:f.for.value, notes:f.notes.value.trim(), areaName:loc.area });
     (taken[sel.date] ||= new Set()).add(sel.slot); renderCal();
   } catch(err){
     const msg = {
@@ -432,7 +432,22 @@ $("#side").addEventListener("submit", async e => {
 function showDone(id, d){
   const ref = String(id).slice(0,6).toUpperCase(), s = slotOf(sel.slot);
   const when = `${fmtLong(sel.date)}, ${s.n.toLowerCase()} (${s.t})`;
-  const msg = `Hi Kehzabr, I've booked a home visit on your website.\nRef: ${ref}\nWhen: ${when}\nName: ${d.name}\nPhone: ${d.phone}\nAddress: ${d.area}\nMap: https://maps.google.com/?q=${d.lat.toFixed(6)},${d.lng.toFixed(6)}\nFor: ${d.purpose}` + (d.notes ? `\nNotes: ${d.notes}` : "");
+  const dayShort = parse(sel.date).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const msg = [
+    "Assalamu alaikum Kehzabr 👋",
+    "I've booked a home visit on kehzabr.com.",
+    "",
+    `🧾 *Booking ref:* ${ref}`,
+    `📅 *Date:* ${dayShort}`,
+    `⏰ *Time:* ${s.n} (${s.t})`,
+    `👤 *Name:* ${d.name}`,
+    `📞 *Phone:* ${d.phone}`,
+    `📍 *Area:* ${d.areaName}`,
+    `🧵 *For:* ${d.purpose}`,
+    ...(d.notes ? [`📝 *Notes:* ${d.notes}`] : []),
+    "",
+    "Please confirm my visit. Thank you!"
+  ].join("\n");
   const side = $("#side"); side.dataset.done = "1";
   side.innerHTML = `<div class="done">
     <svg class="tick" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38"/><path d="M23 39l10 10 20-22"/></svg>
