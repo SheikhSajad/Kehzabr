@@ -112,7 +112,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;letter-spac
 .slot .st{font-size:13.5px;font-weight:600;color:var(--ok);white-space:nowrap}
 .slot.taken{background:#F6EEF0;cursor:not-allowed;opacity:.75}
 .slot.taken .st{color:var(--rani-d)}
-.slot[aria-pressed="true"]{border-color:var(--plum);background:var(--plum);color:#fff;transform:translateX(4px)}
+.slot[aria-pressed="true"]{border-color:var(--plum);background:var(--plum);color:#fff}
 .slot[aria-pressed="true"] small{color:#E3C5D2}.slot[aria-pressed="true"] .st{color:var(--rose)}
 .empty-side{padding:28px 6px 10px;text-align:center;color:var(--plum-3)}
 .empty-side svg{width:64px;height:64px;margin:0 auto 10px;color:var(--rose)}
@@ -328,6 +328,7 @@ function initMap(){
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   if (loc) placeMarker(loc.lat, loc.lng);
   map.on("click", e => setLoc(e.latlng.lat, e.latlng.lng));
+  setTimeout(() => map && map.invalidateSize(), 300);
   setStat();
 }
 function placeMarker(lat, lng){
